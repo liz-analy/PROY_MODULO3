@@ -1,7 +1,11 @@
 require('dotenv').config();
 const express = require('express');
 const morgan = require('morgan');
+const { connectDB } = require('./src/infrastructure/repositories/database/mongo/config');
 const app = express();
+
+// connect to database
+connectDB();
  
 // Middlewares
 app.use(morgan('dev')); // Logging [cite: 1122]
@@ -9,7 +13,11 @@ app.use(express.json()); // Body Parser [cite: 1129]
  
 // TODO: Cargar Rutas (lo haremos en Clase 2)
 const productRoutes = require('./src/presentation/routes/product.routes');
+const orderRoutes = require('./src/presentation/routes/order.routes')
+
 app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/orders', orderRoutes);
+
 // Healthcheck Endpoint (para probar)
 app.get('/api/v1/healthcheck', (req, res) => {
    res.status(200).json({ status: 'ok', timestamp: new Date() });
