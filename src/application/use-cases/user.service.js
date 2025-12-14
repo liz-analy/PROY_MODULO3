@@ -23,14 +23,20 @@ class UserService {
     async createUser(userData){
         const {name, email, password, roles } = userData;
 
+        if (!password) {
+            throw new ConflictError('Password is required');
+        }
+        
         const existingUser = await this.userRepository.getByEmail(email);
         if (existingUser) {
-            throw new ConflictError('user with this email already exists');
+            throw new ConflictError('User with this email already exists');
         }
 
+        // Hash the password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const roleIds = await this.getRoleIds(roles);
+        // Validate and get role IDs
+        const roleIds = await this.getRoleIds(roles);             
 
         const userEntity = new User (
             null, 
@@ -61,8 +67,8 @@ class UserService {
             id, 
             name,
             email,
-            hashedPassword,
-            rolesIds
+            hashedPassword, 
+            rolesIds 
         );
 
         return this.userRepository.update(id, userEntity);

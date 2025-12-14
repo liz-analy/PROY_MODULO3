@@ -18,7 +18,7 @@ class AuthService {
             throw new UnauthorizedError('Invalid credentials');
         }
 
-        const roles = user.roles.map(role => role.name);
+        const roles = user.roles;
 
         const payload = {
             id: user.id,

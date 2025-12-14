@@ -12,6 +12,7 @@ const userController = new UserController(userService);
 
 const router = Router();
 
+
 /**
  * @swagger
  * /users:

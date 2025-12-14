@@ -1,7 +1,7 @@
 const UserRepository = require('../../../../domain/repositories/user.repository.interface');
 const UserModel = require('./models/user.model');
 const User = require('../../../../domain/entities/user.entity');
-const userModel = require('./models/user.model');
+
 
 class UserMongoRepository extends UserRepository{
     async getAll() {
@@ -16,21 +16,21 @@ class UserMongoRepository extends UserRepository{
     }
 
     async getByEmail(email) {
-        const user = await UserModel.findOne({ email: email}).populate('roles');
+        const user = await UserModel.findOne({ email }).populate('roles');
         if (!user)  return null;
 
-        return new User(user._id.toString(), user.name, user.email, user.password, user.roles );
+        return new User(user._id.toString(), user.name, user.email, user.password, user.roles.map(r => r.name));
     }
 
     async create(userEntity){
-        const newUser= new userModel({
+        const newUser= new UserModel({
             name: userEntity.name,
             email: userEntity.email,
-            password: userEntity.password.User,
+            password: userEntity.password,
             roles: userEntity.roles
         });
 
-        const saveUser = await newUser.save();
+        const savedUser = await newUser.save();
         return new User(savedUser._id.toString(), savedUser.name, savedUser.email, null, savedUser.roles);
     }
 
@@ -38,12 +38,12 @@ class UserMongoRepository extends UserRepository{
         const updateData = {};
         if (userEntity.name) updateData.name = userEntity.name;
         if (userEntity.email) updateData.email = userEntity.email;
-        if (userEntity.password) update.password = userEntity.password;
-        if (userEntity.roles) this.update.roles = userEntity.roles;
+        if (userEntity.password) updateData.password = userEntity.password;
+        if (userEntity.roles) updateData.roles = userEntity.roles;
 
         const updatedUser = await UserModel.findByIdAndUpdate(id, updateData, { new: true }).populate('roles');
 
-        if (!updateUser) return null;
+        if (!updatedUser) return null;
         return new User(updatedUser._id.toString(), updatedUser.name, updatedUser.email, null, updatedUser.roles.map(r => r.name));
     }
 

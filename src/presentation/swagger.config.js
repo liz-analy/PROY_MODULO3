@@ -1,3 +1,4 @@
+const { format } = require('morgan');
 const swaggerJSDoc = require('swagger-jsdoc');
 
 const swaggerDefinition = {
@@ -122,6 +123,10 @@ const swaggerDefinition = {
                     imageUrl: {
                         type: 'string',
                         example: 'laptop.jpg'
+                    },
+                    marca: {
+                        type: 'string',
+                        example: 'Dell'
                     }
                 }
             },
@@ -152,6 +157,10 @@ const swaggerDefinition = {
                         type: 'string',
                         example: 'laptop.jpg'
                     },
+                    marca: {
+                        type: 'string',
+                        example: 'Dell'
+                    }
                 }
             },
             Order: {
@@ -210,6 +219,57 @@ const swaggerDefinition = {
                         type: 'number',
                         example: 10
                     },
+                }
+            },
+
+            Cupon: {
+                type: 'object',
+                properties: {
+                    id: {
+                        type: 'string',
+                        example: '64f9c1a2b3c4d5e6f7a8b9c0'
+                    },
+                    code: {
+                        type: 'string',
+                        example: 'DESCUENTO10'
+                    },
+                    description: {
+                        type: 'string',
+                        example: 'Descuento del 10%'
+                    },
+                    discount: {
+                        type: 'number',
+                        example: 10
+                    },
+                    expirationDate: {
+                        type: 'string',
+                        format: 'date',
+                        example: '2025-12-31'
+                    }
+                }
+            },
+
+            CuponInput: {
+                type: 'object',
+                required: ['code', 'discount', 'expirationDate'],
+                properties: {
+                    code: {
+                        type: 'string',
+                        example: 'DESCUENTO10'
+                    },
+                    description: {
+                        type: 'string',
+                        example: 'Descuento del 10%'
+                    },
+                    discount: {
+                        type: 'number',
+                        example: 10
+                    },
+                    expirationDate: {
+                        type: 'string',
+                        format: 'date',
+                        example: '2025-12-31'
+                    }
                 }
             },
 
